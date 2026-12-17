@@ -1,0 +1,9 @@
+.modal.pos-organize {width:min(520px,92vw);border-radius:12px}
+.pos-organize .modal-content {overflow-wrap:anywhere;font-size:var(--font-ui-small);line-height:1.6}
+.pos-organize progress {width:100%;margin-block:12px 4px}
+.pos-organize .pos-org-list {max-height:46vh;overflow:auto}
+.pos-organize .pos-org-list > * {display:flex;align-items:baseline;gap:8px;padding:9px 5px;white-space:pre-line}
+.pos-organize .pos-org-list > * + * {border-top:1px solid var(--background-modifier-border)}
+.pos-organize label:hover {background:var(--background-modifier-hover);border-radius:6px}
+.pos-organize details {margin-block:10px;color:var(--text-muted)}
+.pos-organize .pos-org-error {color:var(--text-error)}

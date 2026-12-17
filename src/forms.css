@@ -1,0 +1,148 @@
+/* Scope all floating surfaces to Personal OS. Keep native Obsidian shortcuts,
+   selection, reduced motion and platform-specific controls intact. */
+:is(.pos-dialog,.pos-picker,.pos-menu){
+  --pf-surface:var(--background-primary);
+  --pf-input:var(--background-secondary);
+  --pf-line:var(--background-modifier-border);
+  --pf-fg:var(--text-normal);
+  --pf-muted:var(--text-muted);
+  --pf-focus:var(--pos-ring);
+  --pf-selection:var(--background-modifier-active-hover, var(--background-modifier-hover));
+  --pf-hover:var(--background-modifier-hover);
+}
+.modal.pos-dialog,.prompt.pos-picker,.menu.pos-menu{
+  color:var(--pf-fg);
+  background:var(--pf-surface);
+  border:1px solid var(--pf-line);
+  border-radius:var(--pos-r-lg);
+  box-shadow:var(--shadow-l);
+}
+.modal.pos-dialog{
+  width:min(440px,calc(100vw - 36px));
+  max-width:none;max-height:calc(100dvh - 48px);
+  padding:23px 24px 20px;
+}
+.modal.pos-dialog.pos-batch{width:min(610px,calc(100vw - 36px))}
+.modal.pos-dialog.pos-confirm{width:min(410px,calc(100vw - 36px))}
+.pos-dialog .modal-header{padding:0;margin:0 18px 18px 0}
+.pos-dialog .modal-title{
+  margin:0;min-width:0;white-space:normal;overflow-wrap:anywhere;
+  color:var(--pf-fg);font-size:18px;line-height:1.45;font-weight:580;
+}
+.pos-dialog.pos-confirm .modal-title{font-size:16px;line-height:1.65}
+.pos-dialog .modal-close-button{color:var(--pf-muted);top:14px;right:13px;border-radius:var(--pos-r-sm)}
+.pos-dialog .modal-close-button:hover{color:var(--pf-fg);background:var(--pf-hover)}
+.pos-dialog .modal-content{padding:3px;margin:-3px;overflow:auto}
+.pos-dialog .pos-form{margin:0}
+.pos-dialog .pos-form .pos-field{display:block;margin:0 0 16px}
+.pos-dialog .pos-field-title{
+  display:flex;align-items:baseline;gap:8px;line-height:1.5;
+  font-size:13px;color:var(--pf-fg);font-weight:500;
+}
+.pos-dialog .pos-optional,.pos-dialog .pos-field-hint{
+  color:var(--pf-muted);font-size:12px;font-weight:400;line-height:1.5;
+}
+.pos-dialog .pos-field-hint{display:block;margin-top:6px;overflow-wrap:anywhere}
+.pos-dialog .pos-field :is(input[type=text],select){
+  display:block;width:100%;height:38px;padding-inline:11px;margin-top:7px;
+  color:var(--pf-fg);background-color:var(--pf-input);border:1px solid var(--pf-line);
+  border-radius:var(--pos-r-md);box-shadow:none;font-size:14px;min-width:0;
+}
+.pos-dialog .pos-field select{padding-right:30px;cursor:pointer}
+.pos-dialog .pos-field input::placeholder{color:var(--pf-muted)}
+.pos-dialog .pos-field :is(input[type=text],select):focus{
+  border-color:var(--pf-focus);box-shadow:0 0 0 2px color-mix(in srgb,var(--pf-focus) 28%,transparent);
+}
+.pos-dialog .pos-field :is(input[type=text],select)[aria-invalid=true]{
+  border-color:var(--text-error);box-shadow:none;
+}
+.pos-dialog .pos-form-error{
+  color:var(--text-error);font-size:13px;line-height:1.55;overflow-wrap:anywhere;
+  user-select:text;white-space:pre-wrap;
+}
+.pos-dialog .pos-form-error:empty{display:none}
+.pos-dialog .modal-button-container{
+  display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;
+  gap:9px;margin:21px 0 0;padding:0;border:0;
+}
+.pos-dialog .modal-button-container button{
+  margin:0;min-width:70px;height:34px;padding:0 15px;cursor:pointer;
+  border-radius:var(--pos-r-md);box-shadow:none;line-height:1.4;font-size:14px;font-weight:500;
+}
+.pos-dialog .modal-button-container button:not(.mod-cta,.mod-warning){
+  color:var(--pf-fg);background:transparent;border:1px solid var(--pf-line);
+}
+.pos-dialog .modal-button-container button:not(.mod-cta,.mod-warning):hover{background:var(--pf-hover)}
+.pos-dialog .modal-button-container button:focus-visible{outline:2px solid var(--pf-focus);outline-offset:1px}
+.pos-dialog .modal-button-container button:disabled{opacity:.65;cursor:wait}
+.pos-dialog.pos-batch pre{
+  color:var(--pf-fg);background:var(--pf-input);line-height:1.55;font-size:13px;
+  user-select:text;padding:14px;margin:0;border:1px solid var(--pf-line);border-radius:var(--pos-r-md);
+}
+.prompt.pos-picker{
+  width:min(590px,calc(100vw - 36px));max-width:none;
+  max-height:min(65dvh,630px);overflow:hidden;
+}
+.pos-picker .prompt-input-container{padding:0;background:transparent;border-bottom:1px solid var(--pf-line)}
+.pos-picker input.prompt-input{
+  font-size:16px;color:var(--pf-fg);background:transparent;
+  height:52px;padding:0 48px 0 19px;border:0;box-shadow:none;
+}
+.pos-picker input.prompt-input::placeholder{color:var(--pf-muted)}
+.pos-picker .prompt-results{background:transparent;padding:7px;overscroll-behavior:contain}
+.pos-picker .suggestion-item{
+  min-height:37px;padding:9px 12px;color:var(--pf-fg);border-radius:var(--pos-r-md);
+  font-size:14px;line-height:1.48;overflow-wrap:anywhere;cursor:pointer;
+}
+.pos-picker .suggestion-item.is-selected,.pos-menu .menu-item.selected:not(.is-disabled){
+  color:var(--pf-fg);background:var(--pf-selection);
+}
+.pos-picker .suggestion-item:not(.is-selected):hover{background:var(--pf-hover)}
+.pos-picker .suggestion-item.pos-choice{display:flex;align-items:center;gap:12px}
+.pos-picker .pos-choice-icon,.pos-picker .pos-choice-date{
+  color:var(--pf-muted);display:flex;align-items:center;flex-shrink:0;font-size:13px;
+}
+.pos-picker .pos-choice-icon svg{width:17px;height:17px;stroke-width:1.65}
+.pos-picker .pos-choice-label{min-width:0;flex:1;overflow-wrap:anywhere}
+.pos-picker .pos-choice-detail{font-size:12px;line-height:1.45;margin-top:3px;color:var(--pf-muted)}
+.pos-picker .suggestion-highlight{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pos-picker .suggestion-empty{color:var(--pf-muted);text-align:center;padding:22px 12px}
+.pos-picker .prompt-instructions{
+  display:flex;flex-wrap:wrap;gap:13px;border-top:1px solid var(--pf-line);
+  padding:10px 17px;color:var(--pf-muted);background:transparent;font-size:12px;
+}
+.pos-picker .prompt-instruction{margin:0}
+.pos-picker .prompt-instruction-command{color:var(--pf-fg);margin-right:4px;font-weight:500}
+.menu.pos-menu{
+  min-width:min(164px,calc(100vw - 20px));max-width:min(330px,calc(100vw - 20px));
+  border-radius:var(--pos-r-lg);padding:5px;
+}
+.menu.pos-menu .menu-item{
+  gap:10px;min-height:32px;font-size:14px;line-height:1.45;
+  border-radius:var(--pos-r-sm);padding:6px 10px;cursor:pointer;
+}
+.menu.pos-menu .menu-item-icon{--icon-size:16px;--icon-stroke:1.7}
+.menu.pos-menu .menu-item.is-disabled{cursor:default}
+.menu.pos-menu .menu-separator{margin:5px 4px;border-color:var(--pf-line)}
+.menu.pos-menu .menu-item.is-warning{color:var(--text-error)}
+.pos-dialog .pos-field :is(input[type=text],select):hover:not(:focus,:disabled,[aria-invalid=true]),
+.pos-dialog .modal-button-container button:not(.mod-cta,.mod-warning,:disabled):hover{
+  border-color:var(--background-modifier-border-hover);
+}
+.pos-picker .clickable-icon{border-radius:var(--pos-r-sm)}
+.pos-picker :is(.suggestion-item,.clickable-icon):focus-visible,
+.pos-menu .menu-item:focus-visible,.pos-dialog .modal-close-button:focus-visible{
+  outline:2px solid var(--pf-focus);outline-offset:-2px;
+}
+@media(prefers-reduced-motion:no-preference){
+  .pos-dialog :is(button,.modal-close-button,input,select),
+  .pos-picker :is(.suggestion-item,.clickable-icon),.pos-menu .menu-item{
+    transition:background-color var(--pos-speed) ease-out,border-color var(--pos-speed) ease-out,
+               box-shadow var(--pos-speed) ease-out,color var(--pos-speed) ease-out;
+  }
+}
+@media(max-width:460px),(max-height:440px){
+  .modal.pos-dialog{padding:18px}
+  .prompt.pos-picker{max-height:72dvh}
+  .pos-picker .prompt-instructions{display:none}
+}

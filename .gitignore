@@ -1,0 +1,21 @@
+.DS_Store
+node_modules/
+__pycache__/
+dist/
+.env*
+*.enc
+*.log
+*.jsonl
+*.pem
+*.key
+*.zip
+.obsidian/
+.运行环境/
+Obsidian Vault/
+本地快照/
+恢复副本/
+大型资产仓库/
+全部资产/
+系统/
+每日记录/
+项目管理/

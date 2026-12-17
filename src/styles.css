@@ -1,0 +1,247 @@
+/* Shared geometry for the workspace and floating Personal OS controls. */
+:is(.pos-page,.pos-side,[data-pos-doc],.pos-dialog,.pos-picker,.pos-menu){
+ --pos-r-sm:6px;
+ --pos-r-md:9px;
+ --pos-r-lg:12px;
+ --pos-ring:color-mix(in srgb,var(--interactive-accent) 78%,var(--text-normal));
+ --pos-speed:135ms;
+ --pos-pressed:color-mix(in srgb,var(--text-normal) 13%,transparent);
+}
+@media (prefers-reduced-motion:reduce){
+ :is(.pos-page,.pos-side,[data-pos-doc],.pos-dialog,.pos-picker,.pos-menu){--pos-speed:0ms}
+}
+/* Scoped to Personal OS leaves. Retain native tabs, editor and theme. */
+:is(.pos-page,.pos-side) {
+ --pos-bg:var(--background-primary);
+ --pos-side:var(--background-secondary);
+ --pos-panel:var(--background-primary);
+ --pos-line:var(--background-modifier-border);
+ --pos-soft:var(--background-secondary);
+ --pos-hover:var(--background-modifier-hover);
+ --pos-ink:var(--text-normal);
+ --pos-dim:var(--text-muted);
+ --pos-accent:var(--text-accent);
+ --pos-current:var(--nav-item-background-active, var(--background-modifier-hover));
+}
+.workspace-leaf-content .view-content:is(.pos-page,.pos-side){padding:0;overflow:auto;color:var(--pos-ink);font-size:15px;line-height:1.55;--icon-size:18px;--icon-stroke:1.6}
+.workspace-leaf-content[data-type=pos-board] .view-header{display:none}
+.workspace-leaf-content .view-content.pos-page{background:var(--pos-bg);container-type:inline-size}
+.workspace-leaf-content .view-content.pos-side{background:var(--pos-side);padding:18px 16px}
+.pos-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.pos-icon svg{width:var(--icon-size);height:var(--icon-size);stroke-width:var(--icon-stroke)}
+button.pos-b{display:flex;align-items:center;gap:8px;height:auto;padding:6px 10px;cursor:pointer;border-radius:var(--pos-r-md);background:none;box-shadow:none;color:inherit;font-size:14px;font-weight:400;line-height:1.45;white-space:nowrap}
+button.pos-b:not(.static):hover,.pos-task:hover{background:var(--pos-hover)}
+button.pos-b.primary{color:var(--text-on-accent);background:var(--interactive-accent);margin-left:auto;padding:7px 14px;font-weight:550}
+button.pos-b.primary:hover{background:var(--interactive-accent-hover)}
+button.pos-b.secondary{background:var(--pos-soft);border:1px solid var(--pos-line);padding:6px 14px}
+button.pos-b.pos-tool{padding:4px;color:var(--pos-dim);--icon-size:16px}
+.pos-tool.closed{transform:rotate(-90deg)}
+button.pos-b.pos-nav,button.pos-b.pos-find{display:flex;align-items:center;width:100%;gap:15px;padding:9px 14px;font-size:16px;--icon-size:19px}
+button.pos-b.pos-find{font-size:14px;color:var(--pos-dim);margin:0 0 20px}
+button.pos-b.pos-nav{margin-bottom:3px}
+button.pos-b.pos-nav.selected,button.pos-b.pos-filter.selected{background:var(--pos-current);color:var(--pos-ink);font-weight:550}
+button.pos-nav.selected .pos-icon{color:var(--pos-ink)}
+.pos-sub button.pos-b.pos-nav{font-size:14px;padding:5px 0 5px 48px;color:var(--pos-dim)}
+.pos-sub button.pos-b.pos-nav.selected{background:none;color:var(--pos-accent)}
+.pos-tree{margin-top:18px;border-top:1px solid var(--pos-line);padding-top:14px}
+.pos-wrap{max-width:1180px;margin:auto;padding:30px 30px 60px;display:flex;flex-direction:column;gap:17px}
+.pos-head,.pos-tools,.pos-h,.pos-task,.pos-add,.pos-filters,.pos-card-title,.pos-progress{display:flex;align-items:center;gap:10px}
+.pos-head{justify-content:space-between;border-bottom:1px solid var(--pos-line);padding:0 6px 14px;flex-wrap:wrap}
+.pos-title{min-width:0;overflow-wrap:anywhere}
+.pos-head h1{min-width:0;overflow-wrap:anywhere;margin:0;font-size:31px;line-height:1.32;letter-spacing:.01em;font-weight:630}
+.pos-subtitle,.pos-goal{color:var(--pos-dim);margin-top:4px;font-size:15px}
+.pos-tools{gap:6px;margin-left:auto;color:var(--pos-dim);--icon-size:16px}
+.pos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pos-grid.single{grid-template-columns:1fr}
+.pos-right{display:flex;flex-direction:column;gap:15px;min-width:0}
+.pos-panel{border:1px solid var(--pos-line);border-radius:14px;background:var(--pos-panel);padding:16px 22px;min-width:0}
+.pos-summary,.pos-summary .pos-panel{flex:1;display:flex;flex-direction:column}
+.pos-summary .pos-panel{min-height:137px}
+.pos-h{min-height:28px;gap:6px}
+button.pos-b.pos-heading{font-size:19px;--icon-size:22px;font-weight:580;padding:3px 6px;margin-inline-start:-6px;gap:14px;color:var(--pos-ink)}
+button.pos-b.static{cursor:default;pointer-events:none}
+.pos-body:not([hidden]){margin-top:12px}
+.pos-quiet,button.pos-b.pos-muted,.pos-status{font-size:13px;color:var(--pos-dim)}
+.pos-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pos-quick button.pos-b{flex-direction:column;padding:11px 3px;gap:6px;background:transparent;border-radius:var(--pos-r-lg);--icon-size:21px}
+.pos-quick .pos-icon{color:var(--pos-dim)}
+.pos-task{padding:5px 0;min-height:36px;border-radius:var(--pos-r-md);gap:9px}
+.pos-task input[type=checkbox]{width:18px;height:18px;flex:none;margin:0 4px 0 2px;border-color:var(--pos-dim);border-radius:4px}
+.pos-task input[type=checkbox]:checked{border-color:var(--interactive-accent)}
+.pos-task-label{min-width:0;flex:1;cursor:text;overflow-wrap:anywhere}
+.pos-task.parent{font-weight:600}
+.pos-task .pos-more,.pos-add:not(:focus-within):not(:hover) button{opacity:0}
+.pos-task:is(:hover,:focus-within) .pos-more,.pos-add:hover button{opacity:1}
+.pos-add{margin-top:5px;color:var(--pos-dim);padding-left:2px;gap:12px}
+.pos-add input{background:none;border:none;box-shadow:none;flex:1;min-width:0;padding:0;font-size:15px}
+.pos-add input:focus{box-shadow:none;border:none;background:transparent}
+.pos-add input::placeholder{color:var(--pos-dim)}
+.pos-prose{cursor:text;user-select:text;overflow-wrap:anywhere;min-height:32px}
+.pos-prose p,.pos-prose ul{margin:6px 0}
+.pos-prose img{max-width:100%}
+.pos-prose:has(.pos-placeholder){min-height:40px}
+.pos-today>.pos-panel:last-child .pos-prose{min-height:75px}
+.pos-placeholder{color:var(--pos-dim);font-size:14px;padding:4px 0}
+button.pos-b.pos-small-project{position:relative;width:calc(100% + 16px);margin-inline:-8px;font-size:15px;padding:10px 8px;justify-content:space-between}
+.pos-small-project+.pos-small-project::before{content:"";position:absolute;inset:0 8px auto;height:1px;background:var(--pos-line);transition:opacity var(--pos-speed)}
+.pos-small-project:is(:hover,:focus-visible)::before,.pos-small-project:is(:hover,:focus-visible)+.pos-small-project::before{opacity:0}
+.pos-small-project>span{overflow:hidden;text-overflow:ellipsis;text-align:left}
+.pos-progress{font-variant-numeric:tabular-nums;gap:20px}
+.pos-progress.mini{width:50%;flex:none;gap:8px;font-size:14px}
+.pos-progress.mini .pos-num{display:none}
+.pos-track{height:10px;flex:1;border-radius:10px;background:color-mix(in srgb,var(--pos-ink) 10%,transparent);overflow:hidden}
+.pos-fill{height:100%;background:var(--interactive-accent);border-radius:10px}
+.pos-rate{min-width:44px;text-align:right}
+.pos-filters{gap:8px;padding:0 5px;flex-wrap:wrap}
+button.pos-b.pos-filter{background:transparent;padding:6px 14px;border-radius:var(--pos-r-md)}
+.pos-card{cursor:pointer;padding:20px 24px 15px}
+.pos-card:hover{border-color:var(--background-modifier-border-hover)}
+.pos-card:focus-visible{border-color:var(--pos-accent)}
+.pos-card-title{align-items:flex-start;gap:16px;--icon-size:24px}
+.pos-card-info{flex:1;min-width:0}
+.pos-card-title .pos-status{flex:none}
+.pos-card-name,.pos-goal{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pos-card-name{font-weight:580;font-size:18px;line-height:1.4}
+.pos-progress.pos-wide{display:grid;grid-template-columns:1fr auto;gap:7px;margin-top:18px;color:var(--pos-dim)}
+.pos-progress.pos-wide .pos-track{grid-column:1/-1;grid-row:1}
+.pos-project .pos-head{border:none;padding-bottom:0}
+.pos-project .pos-head h1{font-size:26px}
+.pos-project .pos-task{min-height:30px;padding-block:2px}
+.pos-project .pos-bar{padding:0 6px}
+.pos-empty{padding:30px 0;color:var(--pos-dim)}
+.pos-form label{display:block;margin:14px 0;font-size:14px}
+.pos-form :is(input,select){display:block;width:100%;margin-top:6px;height:36px}
+@container (max-width:880px){
+ .pos-wrap{padding:23px 19px 45px;gap:14px}
+ .pos-panel{padding:14px 16px}
+ .pos-grid{gap:12px}
+ button.pos-b.pos-heading{font-size:17px;gap:9px;--icon-size:20px}
+ .pos-quick button.pos-b{font-size:13px}
+ .pos-quick{gap:6px}
+ button.pos-b.pos-filter{padding-inline:12px}
+}
+@container (max-width:665px){
+ .pos-grid{grid-template-columns:minmax(0,1fr)}
+ .pos-wrap{padding:17px 12px 42px}
+ .pos-head h1{font-size:25px}
+ .pos-head .pos-tools{margin-left:0}
+ button.pos-b.pos-filter{padding:5px 9px}
+ .pos-project .pos-head{align-items:start}
+ .pos-quick button.pos-b{white-space:normal}
+}
+button.pos-b.pos-nav,button.pos-b.pos-find{justify-content:flex-start}
+.pos-today{gap:15px;padding-top:25px}
+.pos-today>.pos-panel:last-child .pos-prose{min-height:62px}
+.pos-project{padding-top:24px;gap:13px}
+.pos-project .pos-panel{padding-block:13px}
+.pos-project .pos-a-row{min-height:31px;padding-block:3px}
+.pos-project .pos-body:not([hidden]){margin-top:8px}
+@container (min-width:600px){
+ .pos-project .pos-a-list{position:relative;min-height:40px}
+ .pos-project .pos-a-list>.pos-a-tools:first-child{position:absolute;right:35px;top:-36px}
+}
+.pos-task input[type=checkbox]:checked::after{background-color:var(--text-on-accent)}
+
+/* Keep title actions within reach even when a project has a long goal. */
+@container (min-width:550px){
+ .pos-project .pos-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;align-items:start}
+ .pos-project .pos-title{display:contents}
+ .pos-project .pos-head .pos-tools{grid-column:2;grid-row:1}
+ .pos-project .pos-subtitle{grid-column:1/-1;margin:0;overflow-wrap:anywhere}
+}
+.view-header .pos-return.pos-return-project{width:auto;gap:5px;font-size:12px;white-space:nowrap;padding:0 6px}
+button.pos-b.pos-find{background:var(--background-primary);box-shadow:inset 0 0 0 1px var(--background-modifier-border)}
+button.pos-b.pos-find:hover{background:var(--background-modifier-hover)}
+.pos-summary.is-empty .pos-panel{min-height:110px}
+.pos-empty{grid-column:1/-1;text-align:center}
+.pos-grid.single{grid-template-columns:minmax(0,1fr)}
+.pos-project .pos-a-list>.pos-a-tools:not(:first-child){justify-content:flex-end;margin:10px 0 0}
+.pos-prose{overflow-x:auto}
+.pos-task.is-frozen .pos-task-label{cursor:default}
+.pos-ref-state{color:var(--pos-dim);font-size:12px;white-space:nowrap}
+button.pos-b.pos-source{gap:4px;max-width:31%;min-width:22px;--icon-size:14px;font-size:12px;color:var(--pos-dim);padding:3px 4px}
+button.pos-b.pos-source:hover,button.pos-b.pos-source:focus-visible{color:var(--pos-accent)}
+.pos-source>span:last-child,.pos-find>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pos-head .pos-tools,.pos-tasks .pos-h{flex-wrap:wrap}
+.pos-tasks{container:tasklist / inline-size}
+@container tasklist (max-width:365px){
+ .pos-task{gap:6px}
+ button.pos-b.pos-source>span:last-child{display:none}
+}
+@container (max-width:410px){
+ .pos-head .pos-tools{gap:4px}
+ .pos-head .pos-tools button.pos-b{padding-inline:6px}
+ .pos-panel{padding-inline:12px}
+ .pos-quick button.pos-b{min-width:0;padding-inline:2px}
+ .pos-card-title{gap:9px}
+ .pos-card-name,.pos-goal{white-space:normal;overflow-wrap:anywhere}
+ .pos-card-name{font-size:16px}
+ .pos-goal{font-size:14px}
+ .pos-small-project .pos-quiet{white-space:normal;text-align:right;margin-left:auto}
+ .pos-project .pos-bar .pos-progress{gap:10px}
+ .pos-filters{padding:0;gap:6px}
+ .pos-filters button.pos-b{font-size:13px}
+ .pos-filters button.pos-b.primary{margin-left:0}
+}
+
+/* Task editing is local to one row. Keep other rows and add controls usable. */
+.pos-page :is(.pos-b,.pos-task-label[tabindex],.pos-card,.pos-task input[type=checkbox]):focus-visible,
+.pos-side .pos-b:focus-visible{outline:2px solid var(--pos-ring);outline-offset:2px}
+.pos-task.is-done .pos-task-label{color:var(--pos-dim)}
+.pos-task-label{border-radius:3px;line-height:1.55}
+.pos-task.is-editing>.pos-more,.pos-task.is-editing>.pos-source,
+.pos-task.is-editing>.pos-task-label[hidden]{display:none}
+.pos-task.is-editing,.pos-task:focus-within{background:var(--pos-hover)}
+.pos-inline{display:flex;align-items:center;gap:3px;flex:1;min-width:0}
+.pos-inline input[type=text]{min-width:0;flex:1;height:27px;background:var(--pos-panel);color:var(--pos-ink);padding:2px 6px;border:1px solid var(--pos-line);border-radius:var(--pos-r-sm);font:inherit;box-shadow:none}
+.pos-inline input[type=text]:focus{border-color:var(--pos-accent)}
+.pos-inline button.pos-b{flex:none}
+.pos-inline button.pos-b:first-of-type{color:var(--pos-accent)}
+.pos-task .pos-inline button.pos-b:hover{background:var(--pos-soft)}
+.pos-task input[type=checkbox]:enabled{cursor:pointer}
+.pos-task.parent input[type=checkbox]:disabled{opacity:.42}
+.pos-task.parent .pos-task-label{font-weight:580}
+.pos-add{cursor:text;border-radius:var(--pos-r-md);padding-inline:8px 6px;margin-inline:-6px}
+.pos-add:hover{background:var(--pos-hover)}
+.pos-add:focus-within{outline:2px solid var(--pos-ring);outline-offset:1px}
+.pos-add:hover,.pos-add:focus-within{color:var(--pos-accent)}
+.pos-add input:focus::placeholder{color:var(--pos-dim)}
+.pos-add:has(input:not(:placeholder-shown)) button.pos-b{opacity:1;color:var(--pos-accent)}
+.pos-empty{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pos-empty button.pos-muted{color:var(--pos-accent)}
+.pos-page button.pos-b.pos-write{padding:4px 6px;gap:5px}
+.pos-page button.pos-b.pos-placeholder{display:block;width:100%;color:var(--pos-dim);text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.65;padding:4px 0;cursor:text}
+.pos-page button.pos-b.pos-placeholder:hover{color:var(--pos-ink);background:transparent}
+.pos-page button.pos-b.pos-placeholder:focus-visible{outline-offset:-1px}
+.pos-head button.pos-b.pos-back-today,.pos-page button.pos-b.pos-write:hover{color:var(--pos-accent)}
+.pos-card{display:flex;flex-direction:column;gap:16px}
+.pos-card .pos-progress.pos-wide{margin-top:auto}
+.pos-card .pos-progress.pos-wide:has(.pos-quiet){display:flex;align-items:end;min-height:40px}
+.pos-projects .pos-card:focus-visible{border-color:var(--pos-accent)}
+@container (max-width:535px){
+ .pos-page .pos-head{gap:7px 12px;padding-inline:0}
+ .pos-page .pos-head .pos-tools{gap:2px}
+ .pos-page button.pos-b.pos-write>span:last-child{display:none}
+ .pos-page .pos-tools button.pos-b{padding-inline:5px}
+ .pos-today .pos-head button.pos-b{font-size:13px}
+ .pos-task .pos-inline{gap:1px}
+ .pos-inline button.pos-b.pos-tool{padding:4px 3px}
+}
+
+/* Keep hit targets stationary across hover, press and keyboard focus. */
+:is(.pos-page,.pos-side) :is(.pos-b,.pos-card,.pos-task,.pos-add,.pos-quick .pos-icon),
+[data-pos-doc] :is(.pos-inline-action,.pos-return,.pos-read-edit){
+ transition:background-color var(--pos-speed) ease-out,color var(--pos-speed) ease-out,border-color var(--pos-speed) ease-out;
+}
+:is(.pos-page,.pos-side) :is(.pos-panel,.pos-b,.pos-task,.pos-add),
+[data-pos-doc] :is(.pos-inline-action,.pos-return,.pos-read-edit){corner-shape:superellipse(1.3)}
+button.pos-b:is(.pos-tool,.pos-source,.pos-write),[data-pos-doc] :is(button.pos-read-edit,button.pos-inline-action){border-radius:var(--pos-r-sm)}
+.pos-quick button.pos-b:is(:hover,:focus-visible) .pos-icon{color:var(--pos-ink)}
+.pos-quick button.pos-b:focus-visible{background:var(--pos-hover)}
+:is(.pos-page,.pos-side) button.pos-b:not(.primary,.static):enabled:active,
+[data-pos-doc] :is(.pos-inline-action,.pos-return,.pos-read-edit):active{
+ background-color:var(--pos-pressed);transition-duration:0ms
+}
+.pos-task{padding-inline-end:5px}
+.pos-task input[type=checkbox]{margin-inline-start:6px}
+[data-pos-doc] :is(.pos-inline-action,.pos-return,.pos-read-edit):focus-visible{outline:2px solid var(--pos-ring);outline-offset:1px}
