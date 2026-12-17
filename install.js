@@ -32,6 +32,11 @@ function install(target) {
     trashOption:'system',promptDelete:true,propertiesInDocument:'hidden'})
   fs.writeFileSync(path.join(vault,'长期规划.md'),'# 长期规划\n\n',{flag:'wx'})
   fs.copyFileSync(path.join(__dirname,'README.md'),path.join(root,'使用说明.md'))
+  const media = path.join(root, 'assets')
+  fs.mkdirSync(media)
+  for (const file of ['cover.jpg','sync.gif','connections.jpg','review.jpg','demo.mp4']) {
+    fs.copyFileSync(path.join(__dirname,'assets',file),path.join(media,file))
+  }
   console.log('请在 Obsidian 中打开 '+vault)
 }
 
